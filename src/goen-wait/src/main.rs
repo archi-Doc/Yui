@@ -13,7 +13,7 @@ const ERROR: i32 = 1;
 const TIMEOUT: i32 = 2;
 const NOT_NEEDED: i32 = 3;
 
-const WAIT_MS: u32 = 9 * 60 * 1000;
+const WAIT_MS: u32 = 60 * 1000;
 const TAKEOVER_MS: u32 = 50;
 const TAKEOVER_ATTEMPTS: u32 = 100;
 

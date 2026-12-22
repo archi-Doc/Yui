@@ -1,0 +1,7 @@
+{
+  "sidecars": {
+    "goen": {
+      "enabled": true
+    }
+  }
+}

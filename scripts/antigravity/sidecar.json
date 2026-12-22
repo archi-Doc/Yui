@@ -1,0 +1,9 @@
+{
+  "command": "pwsh",
+  "args": [
+    "-NoProfile",
+    "-File",
+    "C:\\Tools\\goen\\antigravity-sidecar.ps1"
+  ],
+  "restart_policy": "always"
+}

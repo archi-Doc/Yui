@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh",
+            "commandWindows": "pwsh -NoProfile -File \"C:\\Tools\\goen\\codex.ps1\"",
+            "async": true,
+            "timeout": 604800
+          }
+        ]
+      }
+    ]
+  }
+}

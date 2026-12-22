@@ -1,0 +1,58 @@
+{
+  "env": {
+    "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "1000000"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh.exe",
+            "args": [
+              "-NoProfile",
+              "-File",
+              "C:\\Tools\\goen\\claude-code.ps1"
+            ],
+            "asyncRewake": true,
+            "timeout": 604800
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh.exe",
+            "args": [
+              "-NoProfile",
+              "-File",
+              "C:\\Tools\\goen\\claude-code.ps1"
+            ],
+            "asyncRewake": true,
+            "timeout": 604800
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh.exe",
+            "args": [
+              "-NoProfile",
+              "-File",
+              "C:\\Tools\\goen\\claude-code.ps1"
+            ],
+            "asyncRewake": true,
+            "timeout": 604800
+          }
+        ]
+      }
+    ]
+  }
+}

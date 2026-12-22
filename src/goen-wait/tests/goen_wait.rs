@@ -224,10 +224,10 @@ fn invalid_arguments_are_errors() {
 }
 
 #[test]
-#[ignore = "takes 9 minutes; run with: cargo test -- --ignored"]
-fn times_out_after_nine_minutes() {
+#[ignore = "takes 1 minute; run with: cargo test -- --ignored"]
+fn times_out_after_one_minute() {
     let goen = Goen::new("timeout");
     let start = Instant::now();
-    assert_eq!(goen.wait().code_within(Duration::from_secs(570)), Some(2));
-    assert!(start.elapsed() >= Duration::from_secs(539));
+    assert_eq!(goen.wait().code_within(Duration::from_secs(90)), Some(2));
+    assert!(start.elapsed() >= Duration::from_secs(59));
 }
