@@ -48,15 +48,25 @@ impl Goen {
 
     /// Starts goen-wait and returns once it owns the wait. Use only when no other one is waiting.
     fn wait_ready(&self) -> Waiter {
-        let waiter = self.wait();
+        self.ready(self.wait())
+    }
+
+    fn ready(&self, waiter: Waiter) -> Waiter {
         let start = Instant::now();
-        // 0 and 0x80 mean we acquired the mutex, so nobody is waiting yet.
-        while matches!(unsafe { WaitForSingleObject(self.waiter, 0) }, 0 | 0x80) {
-            unsafe { ReleaseMutex(self.waiter) };
+        while !self.is_waiting() {
             assert!(start.elapsed() < Duration::from_secs(10));
             sleep(Duration::from_millis(1));
         }
         waiter
+    }
+
+    fn is_waiting(&self) -> bool {
+        // 0 and 0x80 mean we acquired the mutex, so nobody is waiting.
+        let free = matches!(unsafe { WaitForSingleObject(self.waiter, 0) }, 0 | 0x80);
+        if free {
+            unsafe { ReleaseMutex(self.waiter) };
+        }
+        !free
     }
 }
 
@@ -185,6 +195,25 @@ fn waits_after_old_one_was_killed() {
     new.assert_waiting();
     goen.notify();
     assert_eq!(new.code(), Some(0));
+}
+
+#[test]
+fn ends_with_its_parent_and_leaves_the_notify() {
+    let goen = Goen::new("parent");
+    for _ in 0..20 {
+        let shell = Command::new("cmd")
+            .args(["/c", env!("CARGO_BIN_EXE_goen-wait"), &goen.id])
+            .spawn();
+        let shell = goen.ready(Waiter(shell.unwrap()));
+        drop(shell);
+        goen.notify();
+        assert_eq!(goen.wait().code(), Some(0));
+        let start = Instant::now();
+        while goen.is_waiting() {
+            assert!(start.elapsed() < Duration::from_secs(10));
+            sleep(Duration::from_millis(1));
+        }
+    }
 }
 
 #[test]
