@@ -1,4 +1,4 @@
-//! Waits for one Notify from Goen and reports the result as the exit code. See docs/設計書.md for the specification.
+//! Waits for one Notify from Goen and reports the result as the exit code. See docs/Goen-wait.md for the specification.
 
 #[cfg(not(windows))]
 compile_error!("goen-wait is Windows only");
