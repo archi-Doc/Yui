@@ -102,10 +102,10 @@ Mutexは「1つずつ使う」ための排他制御で、合図には向きま�
 
 ## 実装
 
-`src/goen-wait` にあります。
+`src/goen-wait` にあります。次のコマンドは、このフォルダーで実行します。
 
 ```powershell
-cargo build --release      # target\release\goen-wait.exe
+..\..\scripts\build-goen-wait.ps1  # artifacts\goen-wait.exe を作る
 cargo test                 # 約3秒
 cargo test -- --ignored    # 9分のtimeout
 ```

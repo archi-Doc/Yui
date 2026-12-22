@@ -17,7 +17,7 @@ Goen-waitの終了だけで起きるのはClaude Codeだけです。ほかは、
 
 ## 共通の準備
 
-1. `C:\Tools\goen` に `goen-wait.exe` と、以下のスクリプトを置きます。PowerShell 7(`pwsh`)が必要です。
+1. `scripts/build-goen-wait.ps1` で `artifacts/goen-wait.exe` を作り、`C:\Tools\goen` に置きます。以下のスクリプトも同じ場所に置きます。PowerShell 7(`pwsh`)が必要です。
 2. エージェントを起動する前に、環境変数 `GOEN_ID` を設定します。**エージェントごとに別の値**にします。同じ値だと、後から起動した側だけがNotifyを受け取ります。
 
 ```powershell
